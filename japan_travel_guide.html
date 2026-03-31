@@ -2,87 +2,288 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>부모님과 함께하는 일본 여행 가이드 | 4월 16~18일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #faf9f6;
+    --bg: #f5f3ef;
+    --bg-warm: #faf8f5;
     --card: #ffffff;
-    --text: #2c2c2c;
-    --text-sub: #666;
-    --accent-1: #c0392b;
-    --accent-2: #2980b9;
-    --accent-3: #27ae60;
-    --accent-4: #8e44ad;
-    --border: #e8e5e0;
-    --tag-bg: #f0eeeb;
-    --shadow: 0 2px 12px rgba(0,0,0,0.06);
-    --radius: 14px;
+    --text: #1a1a1a;
+    --text-sub: #6b6560;
+    --text-light: #9a9590;
+    --accent-h: #d4403a;
+    --accent-h-light: #fef2f1;
+    --accent-n: #2b7cb8;
+    --accent-n-light: #eef6fc;
+    --accent-k: #1d8a5e;
+    --accent-k-light: #edf8f3;
+    --accent-t: #7c3aad;
+    --accent-t-light: #f5f0fa;
+    --border: #e6e2dc;
+    --border-light: #f0ece6;
+    --tag-bg: #f0ece6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 6px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1a1a1e;
-      --card: #26262b;
-      --text: #e8e6e1;
-      --text-sub: #a0a0a0;
-      --border: #3a3a40;
-      --tag-bg: #33333a;
-      --shadow: 0 2px 12px rgba(0,0,0,0.3);
+      --bg: #111113;
+      --bg-warm: #18181b;
+      --card: #222225;
+      --text: #ece9e4;
+      --text-sub: #a09a94;
+      --text-light: #6b6560;
+      --accent-h-light: #2a1615;
+      --accent-n-light: #121e28;
+      --accent-k-light: #0f1f18;
+      --accent-t-light: #1c1428;
+      --border: #333338;
+      --border-light: #2a2a2f;
+      --tag-bg: #2a2a2f;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.25);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,0.3);
     }
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    font-family: 'Pretendard', -apple-system, 'Noto Sans KR', sans-serif;
+    font-family: 'Noto Sans KR', -apple-system, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.7;
-    padding: 0;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
+
+  /* ===== HERO ===== */
   .hero {
-    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 50%, #f39c12 100%);
+    position: relative;
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
     color: white;
-    padding: 60px 24px 48px;
+    padding: 56px 20px 44px;
     text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(212,64,58,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -15%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(244,162,97,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 12px;
   }
   .hero h1 {
-    font-size: 2rem;
-    font-weight: 800;
-    margin-bottom: 8px;
+    font-size: 1.65rem;
+    font-weight: 900;
+    line-height: 1.3;
     letter-spacing: -0.5px;
+    margin-bottom: 10px;
   }
   .hero .subtitle {
-    font-size: 1.05rem;
-    opacity: 0.92;
+    font-size: 0.88rem;
+    opacity: 0.75;
     font-weight: 400;
+    line-height: 1.5;
   }
   .hero .date-badge {
-    display: inline-block;
-    margin-top: 16px;
-    background: rgba(255,255,255,0.2);
-    backdrop-filter: blur(4px);
-    padding: 8px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 20px;
     border-radius: 30px;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.82rem;
+    border: 1px solid rgba(255,255,255,0.15);
   }
+  .date-icon { font-size: 1rem; }
+
+  @media (min-width: 768px) {
+    .hero { padding: 72px 24px 60px; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero .subtitle { font-size: 1rem; }
+  }
+
+  /* ===== CONTAINER ===== */
   .container {
-    max-width: 960px;
+    max-width: 800px;
     margin: 0 auto;
-    padding: 32px 20px;
+    padding: 24px 16px;
   }
+  @media (min-width: 768px) {
+    .container { padding: 40px 24px; }
+  }
+
+  /* ===== NOTE BOX ===== */
+  .note-box {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 32px;
+    font-size: 0.82rem;
+    color: var(--text-sub);
+    line-height: 1.7;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+  }
+  .note-box strong {
+    color: var(--text);
+    font-size: 0.85rem;
+  }
+  .note-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .note-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    border-radius: 20px;
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--text-sub);
+  }
+
+  /* ===== SECTION TITLE ===== */
   .section-title {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: 800;
-    margin: 48px 0 24px;
-    padding-bottom: 12px;
-    border-bottom: 3px solid var(--accent-1);
+    margin: 36px 0 20px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
-  .section-title .icon { font-size: 1.6rem; }
+  .section-title .icon { font-size: 1.3rem; }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--border-light);
+    margin-left: 12px;
+  }
 
-  /* 비교표 */
+  /* ===== COMPARE CARDS (mobile) ===== */
+  .compare-desktop { display: none; }
+  .compare-mobile { display: block; }
+
+  .compare-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    position: relative;
+    overflow: hidden;
+  }
+  .compare-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+  }
+  .compare-card.hiroshima::before { background: var(--accent-h); }
+  .compare-card.nagoya::before { background: var(--accent-n); }
+  .compare-card.kanazawa::before { background: var(--accent-k); }
+  .compare-card.takamatsu::before { background: var(--accent-t); }
+
+  .cc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .cc-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .cc-tagline {
+    font-size: 0.78rem;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+  .cc-best {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 10px;
+    margin-top: 2px;
+  }
+  .compare-card.hiroshima .cc-best { background: var(--accent-h-light); color: var(--accent-h); }
+  .compare-card.nagoya .cc-best { background: var(--accent-n-light); color: var(--accent-n); }
+  .compare-card.kanazawa .cc-best { background: var(--accent-k-light); color: var(--accent-k); }
+  .compare-card.takamatsu .cc-best { background: var(--accent-t-light); color: var(--accent-t); }
+
+  .cc-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .cc-stat {
+    background: var(--bg);
+    padding: 10px 12px;
+    border-radius: var(--radius-xs);
+  }
+  .cc-stat-label {
+    font-size: 0.68rem;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+  .cc-stat-value {
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .cc-stat .stars { color: #e8a838; font-size: 0.75rem; letter-spacing: 0px; }
+
+  @media (min-width: 768px) {
+    .compare-desktop { display: block; }
+    .compare-mobile { display: none; }
+  }
+
+  /* Desktop table */
   .compare-table {
     width: 100%;
     border-collapse: separate;
@@ -90,453 +291,571 @@
     background: var(--card);
     border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-md);
     margin-bottom: 40px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--border-light);
   }
-  .compare-table th {
-    background: var(--tag-bg);
-    padding: 14px 12px;
+  .compare-table thead th {
+    background: var(--bg);
+    padding: 16px 14px;
     text-align: center;
     font-weight: 700;
     border-bottom: 2px solid var(--border);
-    font-size: 0.85rem;
-    white-space: nowrap;
+    font-size: 0.82rem;
   }
-  .compare-table th:first-child {
+  .compare-table thead th:first-child {
     text-align: left;
-    padding-left: 18px;
+    padding-left: 20px;
   }
   .compare-table td {
-    padding: 12px;
+    padding: 13px 14px;
     text-align: center;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-light);
     vertical-align: middle;
   }
   .compare-table td:first-child {
     text-align: left;
     font-weight: 600;
-    padding-left: 18px;
-    white-space: nowrap;
+    padding-left: 20px;
     color: var(--text-sub);
+    font-size: 0.8rem;
   }
   .compare-table tr:last-child td { border-bottom: none; }
-  .compare-table .stars { color: #f39c12; letter-spacing: 1px; }
-  .best-mark {
-    background: #27ae6015;
-    font-weight: 700;
-    color: var(--accent-3);
-  }
+  .compare-table .stars { color: #e8a838; letter-spacing: 1px; }
+  .best-mark { background: #1d8a5e0d; font-weight: 700; color: var(--accent-k); }
 
-  /* 지역 카드 */
-  .region-card {
+  /* ===== TAB NAV ===== */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 24px;
     background: var(--card);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    margin-bottom: 36px;
-    overflow: hidden;
-    border-left: 5px solid var(--accent-1);
+    padding: 4px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
-  .region-card.hiroshima { border-left-color: var(--accent-1); }
-  .region-card.nagoya { border-left-color: var(--accent-2); }
-  .region-card.kanazawa { border-left-color: var(--accent-3); }
-  .region-card.takamatsu { border-left-color: var(--accent-4); }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 8px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .tab-btn:active { transform: scale(0.97); }
+  .tab-btn.active { color: white; box-shadow: var(--shadow-sm); }
+  .tab-btn[data-region="hiroshima"].active { background: var(--accent-h); }
+  .tab-btn[data-region="nagoya"].active { background: var(--accent-n); }
+  .tab-btn[data-region="kanazawa"].active { background: var(--accent-k); }
+  .tab-btn[data-region="takamatsu"].active { background: var(--accent-t); }
+
+  /* ===== REGION CARD ===== */
+  .region-card {
+    display: none;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 32px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .region-card.visible { display: block; }
 
   .region-header {
-    padding: 28px 28px 20px;
+    padding: 24px 20px 18px;
+    position: relative;
   }
+  .region-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+  }
+  .hiroshima .region-header::before { background: linear-gradient(90deg, var(--accent-h), #e8765a); }
+  .nagoya .region-header::before { background: linear-gradient(90deg, var(--accent-n), #5ba3d9); }
+  .kanazawa .region-header::before { background: linear-gradient(90deg, var(--accent-k), #4cb88a); }
+  .takamatsu .region-header::before { background: linear-gradient(90deg, var(--accent-t), #a86dd6); }
+
   .region-header h2 {
-    font-size: 1.4rem;
-    font-weight: 800;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+    line-height: 1.3;
   }
   .region-header .tagline {
     color: var(--text-sub);
-    font-size: 0.95rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
   }
   .region-header .access-info {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     margin-top: 14px;
   }
   .access-tag {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    background: var(--tag-bg);
-    padding: 5px 12px;
+    background: var(--bg);
+    padding: 5px 10px;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     font-weight: 500;
+    color: var(--text-sub);
+    border: 1px solid var(--border-light);
   }
 
-  .region-body {
-    padding: 0 28px 28px;
+  .region-body { padding: 0 20px 24px; }
+
+  @media (min-width: 768px) {
+    .region-header { padding: 28px 28px 20px; }
+    .region-body { padding: 0 28px 28px; }
+    .region-header h2 { font-size: 1.4rem; }
   }
+
   .region-body h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin: 24px 0 12px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin: 28px 0 14px;
     color: var(--text);
     display: flex;
     align-items: center;
     gap: 6px;
+    letter-spacing: -0.3px;
   }
-  .region-body h3:first-child { margin-top: 0; }
+  .region-body h3:first-child { margin-top: 4px; }
+  .h3-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    flex-shrink: 0;
+  }
+  .hiroshima .h3-icon { background: var(--accent-h-light); }
+  .nagoya .h3-icon { background: var(--accent-n-light); }
+  .kanazawa .h3-icon { background: var(--accent-k-light); }
+  .takamatsu .h3-icon { background: var(--accent-t-light); }
 
+  /* ===== PROS/CONS ===== */
   .pros-cons {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 8px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 4px;
   }
-  @media (max-width: 600px) {
-    .pros-cons { grid-template-columns: 1fr; }
+  @media (min-width: 600px) {
+    .pros-cons { grid-template-columns: 1fr 1fr; gap: 14px; }
   }
   .pros, .cons {
     padding: 16px;
-    border-radius: 10px;
-    font-size: 0.88rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    line-height: 1.65;
   }
   .pros {
-    background: #27ae6010;
-    border: 1px solid #27ae6030;
+    background: var(--accent-k-light);
+    border: 1px solid rgba(29,138,94,0.12);
   }
   .cons {
-    background: #e74c3c08;
-    border: 1px solid #e74c3c20;
+    background: var(--accent-h-light);
+    border: 1px solid rgba(212,64,58,0.1);
   }
-  .pros strong, .cons strong {
-    display: block;
+  .pros-label, .cons-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
     margin-bottom: 8px;
-    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
   }
+  .pros-label { color: var(--accent-k); }
+  .cons-label { color: var(--accent-h); }
   .pros ul, .cons ul {
     list-style: none;
     padding: 0;
   }
-  .pros li::before { content: "+" ; color: var(--accent-3); font-weight: 700; margin-right: 6px; }
-  .cons li::before { content: "- "; color: var(--accent-1); font-weight: 700; margin-right: 6px; }
-  .pros li, .cons li { margin-bottom: 4px; }
-
-  /* 스팟 리스트 */
-  .spot-list {
-    display: grid;
-    gap: 12px;
+  .pros li, .cons li {
+    margin-bottom: 4px;
+    padding-left: 16px;
+    position: relative;
   }
+  .pros li::before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    color: var(--accent-k);
+    font-weight: 800;
+  }
+  .cons li::before {
+    content: "\2013";
+    position: absolute;
+    left: 0;
+    color: var(--accent-h);
+    font-weight: 700;
+  }
+
+  /* ===== SPOT LIST ===== */
+  .spot-list { display: grid; gap: 10px; }
   .spot-item {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     padding: 14px;
-    background: var(--tag-bg);
-    border-radius: 10px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
     align-items: flex-start;
+    border: 1px solid var(--border-light);
+    transition: box-shadow 0.2s;
   }
   .spot-num {
-    min-width: 30px;
-    height: 30px;
-    background: var(--accent-1);
+    min-width: 28px;
+    height: 28px;
     color: white;
-    border-radius: 50%;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     flex-shrink: 0;
   }
-  .hiroshima .spot-num { background: var(--accent-1); }
-  .nagoya .spot-num { background: var(--accent-2); }
-  .kanazawa .spot-num { background: var(--accent-3); }
-  .takamatsu .spot-num { background: var(--accent-4); }
+  .hiroshima .spot-num { background: var(--accent-h); }
+  .nagoya .spot-num { background: var(--accent-n); }
+  .kanazawa .spot-num { background: var(--accent-k); }
+  .takamatsu .spot-num { background: var(--accent-t); }
+  .spot-info { min-width: 0; }
   .spot-info h4 {
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
+    line-height: 1.3;
   }
   .spot-info p {
-    font-size: 0.83rem;
+    font-size: 0.78rem;
+    color: var(--text-sub);
+    line-height: 1.55;
+  }
+
+  /* ===== FOOD GRID ===== */
+  .food-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 500px) {
+    .food-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .food-card {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    border: 1px solid var(--border-light);
+  }
+  .food-card h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .food-card p {
+    font-size: 0.78rem;
     color: var(--text-sub);
     line-height: 1.5;
   }
-
-  /* 먹거리 */
-  .food-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
-  }
-  .food-card {
-    background: var(--tag-bg);
-    border-radius: 10px;
-    padding: 14px;
-  }
-  .food-card h4 {
-    font-size: 0.9rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .food-card p {
-    font-size: 0.8rem;
-    color: var(--text-sub);
-    line-height: 1.45;
-  }
   .food-card .place {
-    margin-top: 6px;
-    font-size: 0.78rem;
-    color: var(--accent-2);
-    font-weight: 500;
+    margin-top: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
   }
+  .hiroshima .food-card .place { background: var(--accent-h-light); color: var(--accent-h); }
+  .nagoya .food-card .place { background: var(--accent-n-light); color: var(--accent-n); }
+  .kanazawa .food-card .place { background: var(--accent-k-light); color: var(--accent-k); }
+  .takamatsu .food-card .place { background: var(--accent-t-light); color: var(--accent-t); }
 
-  /* 투어 */
-  .tour-list {
-    display: grid;
-    gap: 8px;
-  }
+  /* ===== TOUR LIST ===== */
+  .tour-list { display: grid; gap: 8px; }
   .tour-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 16px;
-    background: var(--tag-bg);
-    border-radius: 10px;
-    font-size: 0.85rem;
+    padding: 12px 14px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
+    border: 1px solid var(--border-light);
   }
-  .tour-item .tour-name { font-weight: 600; flex: 1; min-width: 200px; }
+  .tour-item .tour-name {
+    font-weight: 600;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.4;
+  }
   .tour-item .tour-platform {
-    font-size: 0.78rem;
-    color: var(--text-sub);
+    font-size: 0.7rem;
+    color: var(--text-light);
     background: var(--card);
-    padding: 3px 10px;
-    border-radius: 12px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: 1px solid var(--border-light);
   }
 
-  /* 일정 */
+  /* ===== SCHEDULE ===== */
   .schedule {
-    border-left: 3px solid var(--border);
-    padding-left: 20px;
-    margin-left: 6px;
+    padding-left: 0;
   }
   .schedule-day {
     position: relative;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    border: 1px solid var(--border-light);
   }
-  .schedule-day::before {
-    content: '';
-    position: absolute;
-    left: -27px;
-    top: 6px;
-    width: 14px;
-    height: 14px;
-    background: var(--accent-1);
-    border-radius: 50%;
-    border: 3px solid var(--bg);
-  }
-  .hiroshima .schedule-day::before { background: var(--accent-1); }
-  .nagoya .schedule-day::before { background: var(--accent-2); }
-  .kanazawa .schedule-day::before { background: var(--accent-3); }
-  .takamatsu .schedule-day::before { background: var(--accent-4); }
   .schedule-day h4 {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-light);
+    line-height: 1.4;
   }
+  .hiroshima .schedule-day h4 { color: var(--accent-h); }
+  .nagoya .schedule-day h4 { color: var(--accent-n); }
+  .kanazawa .schedule-day h4 { color: var(--accent-k); }
+  .takamatsu .schedule-day h4 { color: var(--accent-t); }
   .schedule-day ul {
     list-style: none;
     padding: 0;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
   }
   .schedule-day li {
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     padding-left: 0;
     color: var(--text-sub);
+    line-height: 1.55;
   }
-  .schedule-day li strong {
-    color: var(--text);
-  }
+  .schedule-day li strong { color: var(--text); font-weight: 600; }
 
-  /* 탭 네비게이션 */
-  .tab-nav {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 32px;
-    flex-wrap: wrap;
-    justify-content: center;
+  /* ===== RECOMMENDATION ===== */
+  .rec-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 4px;
   }
-  .tab-btn {
-    padding: 10px 20px;
-    border: 2px solid var(--border);
-    border-radius: 30px;
-    background: var(--card);
-    color: var(--text);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .tab-btn:hover {
-    border-color: var(--accent-1);
-    transform: translateY(-1px);
-  }
-  .tab-btn.active {
-    background: var(--accent-1);
-    color: white;
-    border-color: var(--accent-1);
-  }
-  .tab-btn[data-region="hiroshima"].active { background: var(--accent-1); border-color: var(--accent-1); }
-  .tab-btn[data-region="nagoya"].active { background: var(--accent-2); border-color: var(--accent-2); }
-  .tab-btn[data-region="kanazawa"].active { background: var(--accent-3); border-color: var(--accent-3); }
-  .tab-btn[data-region="takamatsu"].active { background: var(--accent-4); border-color: var(--accent-4); }
-
-  .region-card { display: none; }
-  .region-card.visible { display: block; }
-
-  .note-box {
-    background: var(--tag-bg);
+  .rec-card {
+    padding: 18px;
     border-radius: var(--radius);
-    padding: 20px 24px;
-    margin: 32px 0;
-    font-size: 0.88rem;
-    color: var(--text-sub);
-    line-height: 1.7;
+    border: 1px solid var(--border-light);
+    position: relative;
+    overflow: hidden;
   }
-  .note-box strong { color: var(--text); }
+  .rec-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+  }
+  .rec-card.hiroshima { background: var(--accent-h-light); }
+  .rec-card.hiroshima::before { background: var(--accent-h); }
+  .rec-card.nagoya { background: var(--accent-n-light); }
+  .rec-card.nagoya::before { background: var(--accent-n); }
+  .rec-card.kanazawa { background: var(--accent-k-light); }
+  .rec-card.kanazawa::before { background: var(--accent-k); }
+  .rec-card.takamatsu { background: var(--accent-t-light); }
+  .rec-card.takamatsu::before { background: var(--accent-t); }
+  .rec-card h4 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .rec-card.hiroshima h4 { color: var(--accent-h); }
+  .rec-card.nagoya h4 { color: var(--accent-n); }
+  .rec-card.kanazawa h4 { color: var(--accent-k); }
+  .rec-card.takamatsu h4 { color: var(--accent-t); }
+  .rec-card p {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
 
+  /* ===== FOOTER ===== */
   .footer {
     text-align: center;
-    padding: 32px 20px;
-    color: var(--text-sub);
-    font-size: 0.78rem;
-    border-top: 1px solid var(--border);
-    margin-top: 40px;
+    padding: 28px 20px;
+    color: var(--text-light);
+    font-size: 0.72rem;
+    border-top: 1px solid var(--border-light);
+    margin-top: 20px;
+    line-height: 1.6;
   }
 
-  @media (max-width: 600px) {
-    .hero h1 { font-size: 1.5rem; }
-    .region-header, .region-body { padding-left: 20px; padding-right: 20px; }
-    .compare-table { font-size: 0.78rem; }
-    .compare-table th, .compare-table td { padding: 8px 6px; }
-    .food-grid { grid-template-columns: 1fr; }
+  /* ===== SCROLL TO TOP ===== */
+  .scroll-top {
+    position: fixed;
+    bottom: 20px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    font-size: 1rem;
+    z-index: 100;
+    transition: opacity 0.2s;
   }
+  .scroll-top.show { display: flex; }
 </style>
 </head>
 <body>
 
 <div class="hero">
-  <h1>부모님과 함께하는 일본 여행</h1>
-  <p class="subtitle">번잡하지 않은 로컬 체험 중심 | 4개 지역 완전 비교</p>
-  <span class="date-badge">2026년 4월 16일 (목) ~ 18일 (토) | 2박 3일</span>
+  <div class="hero-content">
+    <div class="hero-label">JAPAN TRAVEL GUIDE 2026</div>
+    <h1>부모님과 함께하는<br>일본 여행</h1>
+    <p class="subtitle">번잡하지 않은 로컬 체험 중심<br>4개 지역 완전 비교</p>
+    <span class="date-badge">
+      <span class="date-icon">&#x1f4c5;</span>
+      2026. 4. 16 (목) ~ 18 (토) | 2박 3일
+    </span>
+  </div>
 </div>
 
 <div class="container">
 
   <div class="note-box">
-    <strong>조건 요약</strong><br>
-    오사카·교토·후쿠오카·벳푸/유후인은 이미 다녀옴<br>
-    번잡하지 않고 로컬 분위기 | 사전 예약 가능한 곳 선호 | 짧은 투어 상품 환영
+    <strong>조건 요약</strong>
+    <div class="note-tags">
+      <span class="note-tag">거동 불편 없음</span>
+      <span class="note-tag">오사카/교토/후쿠오카/벳푸 다녀옴</span>
+      <span class="note-tag">로컬 분위기</span>
+      <span class="note-tag">사전 예약 선호</span>
+      <span class="note-tag">짧은 투어 상품 환영</span>
+    </div>
   </div>
 
-  <!-- 비교표 -->
+  <!-- ===== 비교 ===== -->
   <div class="section-title"><span class="icon">&#x1f5fa;</span> 4개 지역 한눈에 비교</div>
 
-  <table class="compare-table">
-    <thead>
-      <tr>
-        <th>항목</th>
-        <th>히로시마</th>
-        <th>나고야</th>
-        <th>가나자와</th>
-        <th>다카마쓰</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>한줄 요약</td>
-        <td>역사 + 세계유산의 감동</td>
-        <td>독보적 먹거리 천국</td>
-        <td>전통 + 격식의 교토 대안</td>
-        <td>가장 로컬한 시골 체험</td>
-      </tr>
-      <tr>
-        <td>비행시간</td>
-        <td>1시간 45분</td>
-        <td>2시간</td>
-        <td>1시간 45분</td>
-        <td class="best-mark">1시간 45분</td>
-      </tr>
-      <tr>
-        <td>공항 &rarr; 시내</td>
-        <td>45분 (버스)</td>
-        <td class="best-mark">28분 (특급)</td>
-        <td>40분 (버스)</td>
-        <td>35분 (버스)</td>
-      </tr>
-      <tr>
-        <td>직항 편수</td>
-        <td>보통</td>
-        <td class="best-mark">많음</td>
-        <td>적음</td>
-        <td>적음</td>
-      </tr>
-      <tr>
-        <td>먹거리</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9734;</td>
-      </tr>
-      <tr>
-        <td>로컬 분위기</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9734;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;&#9733;</td>
-      </tr>
-      <tr>
-        <td>역사/문화</td>
-        <td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9734;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9734;</td>
-      </tr>
-      <tr>
-        <td>한적함</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;&#9733;</td>
-      </tr>
-      <tr>
-        <td>보행 편의</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9734;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;</td>
-        <td class="stars">&#9733;&#9733;&#9733;&#9733;</td>
-      </tr>
-      <tr>
-        <td>예산</td>
-        <td>중간</td>
-        <td>중간</td>
-        <td>중간</td>
-        <td class="best-mark">저렴</td>
-      </tr>
-      <tr>
-        <td>핵심 체험</td>
-        <td>미야지마 + 평화공원</td>
-        <td>나고야 메시 먹방 투어</td>
-        <td>금박 체험 + 오미초시장</td>
-        <td>우동 만들기 + 나오시마</td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- 모바일: 카드형 -->
+  <div class="compare-mobile">
+    <div class="compare-card hiroshima">
+      <div class="cc-head">
+        <div><div class="cc-name">히로시마</div><div class="cc-tagline">역사 + 세계유산의 감동</div></div>
+        <span class="cc-best">역사/문화 1위</span>
+      </div>
+      <div class="cc-stats">
+        <div class="cc-stat"><div class="cc-stat-label">비행</div><div class="cc-stat-value">1시간 45분</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">공항~시내</div><div class="cc-stat-value">45분 (버스)</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">먹거리</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">로컬</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">한적함</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">핵심 체험</div><div class="cc-stat-value" style="font-size:0.75rem">미야지마 + 평화공원</div></div>
+      </div>
+    </div>
 
-  <!-- 탭 네비게이션 -->
+    <div class="compare-card nagoya">
+      <div class="cc-head">
+        <div><div class="cc-name">나고야</div><div class="cc-tagline">독보적 먹거리 천국</div></div>
+        <span class="cc-best">먹거리 1위</span>
+      </div>
+      <div class="cc-stats">
+        <div class="cc-stat"><div class="cc-stat-label">비행</div><div class="cc-stat-value">2시간</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">공항~시내</div><div class="cc-stat-value">28분 (특급)</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">먹거리</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">로컬</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9734;&#9734;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">한적함</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">핵심 체험</div><div class="cc-stat-value" style="font-size:0.75rem">나고야 메시 먹방 투어</div></div>
+      </div>
+    </div>
+
+    <div class="compare-card kanazawa">
+      <div class="cc-head">
+        <div><div class="cc-name">가나자와</div><div class="cc-tagline">전통 + 격식의 교토 대안</div></div>
+        <span class="cc-best">보행 편의 1위</span>
+      </div>
+      <div class="cc-stats">
+        <div class="cc-stat"><div class="cc-stat-label">비행</div><div class="cc-stat-value">1시간 45분</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">공항~시내</div><div class="cc-stat-value">40분 (버스)</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">먹거리</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">로컬</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">한적함</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">핵심 체험</div><div class="cc-stat-value" style="font-size:0.75rem">금박 체험 + 오미초시장</div></div>
+      </div>
+    </div>
+
+    <div class="compare-card takamatsu">
+      <div class="cc-head">
+        <div><div class="cc-name">다카마쓰</div><div class="cc-tagline">가장 로컬한 시골 체험</div></div>
+        <span class="cc-best">한적함/로컬 1위</span>
+      </div>
+      <div class="cc-stats">
+        <div class="cc-stat"><div class="cc-stat-label">비행</div><div class="cc-stat-value">1시간 45분</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">공항~시내</div><div class="cc-stat-value">35분 (버스)</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">먹거리</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9734;&#9734;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">로컬</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">한적함</div><div class="cc-stat-value stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">핵심 체험</div><div class="cc-stat-value" style="font-size:0.75rem">우동 만들기 + 나오시마</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 데스크탑: 테이블 -->
+  <div class="compare-desktop">
+    <table class="compare-table">
+      <thead>
+        <tr><th>항목</th><th>히로시마</th><th>나고야</th><th>가나자와</th><th>다카마쓰</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>한줄 요약</td><td>역사 + 세계유산의 감동</td><td>독보적 먹거리 천국</td><td>전통 + 격식의 교토 대안</td><td>가장 로컬한 시골 체험</td></tr>
+        <tr><td>비행시간</td><td>1시간 45분</td><td>2시간</td><td>1시간 45분</td><td>1시간 45분</td></tr>
+        <tr><td>공항 &rarr; 시내</td><td>45분 (버스)</td><td class="best-mark">28분 (특급)</td><td>40분 (버스)</td><td>35분 (버스)</td></tr>
+        <tr><td>직항 편수</td><td>보통</td><td class="best-mark">많음</td><td>적음</td><td>적음</td></tr>
+        <tr><td>먹거리</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td class="stars">&#9733;&#9733;&#9733;&#9734;</td></tr>
+        <tr><td>로컬 분위기</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td class="stars">&#9733;&#9733;&#9733;&#9734;</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+        <tr><td>역사/문화</td><td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="stars">&#9733;&#9733;&#9733;&#9734;</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td class="stars">&#9733;&#9733;&#9733;&#9734;</td></tr>
+        <tr><td>한적함</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
+        <tr><td>보행 편의</td><td class="stars">&#9733;&#9733;&#9733;&#9734;</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td class="stars best-mark">&#9733;&#9733;&#9733;&#9733;</td><td class="stars">&#9733;&#9733;&#9733;&#9733;</td></tr>
+        <tr><td>예산</td><td>중간</td><td>중간</td><td>중간</td><td class="best-mark">저렴</td></tr>
+        <tr><td>핵심 체험</td><td>미야지마 + 평화공원</td><td>나고야 메시 먹방 투어</td><td>금박 체험 + 오미초시장</td><td>우동 만들기 + 나오시마</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== 상세 가이드 ===== -->
   <div class="section-title"><span class="icon">&#x1f4cd;</span> 지역별 상세 가이드</div>
 
   <div class="tab-nav">
@@ -552,16 +871,15 @@
       <h2>히로시마 (広島)</h2>
       <p class="tagline">세계유산 2곳 + 세토 내해의 감동. 역사와 미식을 동시에</p>
       <div class="access-info">
-        <span class="access-tag">직항 1시간 45분</span>
-        <span class="access-tag">공항 &rarr; 시내 45분 (버스)</span>
+        <span class="access-tag">&#x2708; 직항 1시간 45분</span>
+        <span class="access-tag">&#x1f68c; 공항~시내 45분</span>
         <span class="access-tag">에어서울 / 티웨이</span>
       </div>
     </div>
     <div class="region-body">
-
       <div class="pros-cons">
         <div class="pros">
-          <strong>장점</strong>
+          <div class="pros-label">&#x2714; 장점</div>
           <ul>
             <li>평화공원 + 미야지마 세계문화유산 2곳 보유</li>
             <li>오사카/교토보다 훨씬 한적하고 여유로움</li>
@@ -571,7 +889,7 @@
           </ul>
         </div>
         <div class="cons">
-          <strong>단점 / 주의</strong>
+          <div class="cons-label">&#x26A0; 단점 / 주의</div>
           <ul>
             <li>공항이 시내에서 멀어 (버스 45분) 이동 시간 소모</li>
             <li>미센산 등반은 어르신에게 무리 (로프웨이 이용 가능)</li>
@@ -581,122 +899,52 @@
         </div>
       </div>
 
-      <h3>로컬 체험 & 볼거리 TOP 5</h3>
+      <h3><span class="h3-icon">&#x1f30a;</span> 로컬 체험 & 볼거리 TOP 5</h3>
       <div class="spot-list">
-        <div class="spot-item">
-          <div class="spot-num">1</div>
-          <div class="spot-info">
-            <h4>미야지마 이쓰쿠시마 신사</h4>
-            <p>바다 위 붉은 대도리이, 일본 3대 절경. 페리 10분. 섬에서 사슴과 산책, 전통 상점가 구경</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">2</div>
-          <div class="spot-info">
-            <h4>평화기념공원 & 원폭돔</h4>
-            <p>세계문화유산. 평화기념자료관 관람 + 공원 산책. 전체가 평지라 보행 편함</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">3</div>
-          <div class="spot-info">
-            <h4>오코노미무라</h4>
-            <p>히로시마식 오코노미야키 전문 빌딩. 약 20개 가게 중 취향대로 선택. 현지인도 많이 찾는 곳</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">4</div>
-          <div class="spot-info">
-            <h4>슈케이엔 정원</h4>
-            <p>1620년 조성 일본식 회유 정원. 히로시마역 도보 15분. 조용해서 어르신 산책에 최적</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">5</div>
-          <div class="spot-info">
-            <h4>미야지마 표참도 상점가</h4>
-            <p>페리 선착장 ~ 신사 구간 상점가. 굴 구이, 모미지 만주, 붕장어밥 등 먹거리 천국</p>
-          </div>
-        </div>
+        <div class="spot-item"><div class="spot-num">1</div><div class="spot-info"><h4>미야지마 이쓰쿠시마 신사</h4><p>바다 위 붉은 대도리이, 일본 3대 절경. 페리 10분. 섬에서 사슴과 산책, 전통 상점가 구경</p></div></div>
+        <div class="spot-item"><div class="spot-num">2</div><div class="spot-info"><h4>평화기념공원 & 원폭돔</h4><p>세계문화유산. 평화기념자료관 관람 + 공원 산책. 전체가 평지라 보행 편함</p></div></div>
+        <div class="spot-item"><div class="spot-num">3</div><div class="spot-info"><h4>오코노미무라</h4><p>히로시마식 오코노미야키 전문 빌딩. 약 20개 가게 중 취향대로 선택. 현지인도 많이 찾는 곳</p></div></div>
+        <div class="spot-item"><div class="spot-num">4</div><div class="spot-info"><h4>슈케이엔 정원</h4><p>1620년 조성 일본식 회유 정원. 히로시마역 도보 15분. 조용해서 어르신 산책에 최적</p></div></div>
+        <div class="spot-item"><div class="spot-num">5</div><div class="spot-info"><h4>미야지마 표참도 상점가</h4><p>페리 선착장~신사 구간 상점가. 굴 구이, 모미지 만주, 붕장어밥 등 먹거리 천국</p></div></div>
       </div>
 
-      <h3>먹거리</h3>
+      <h3><span class="h3-icon">&#x1f35c;</span> 먹거리</h3>
       <div class="food-grid">
-        <div class="food-card">
-          <h4>히로시마식 오코노미야키</h4>
-          <p>겹겹이 쌓아 굽는 히로시마 명물. 면이 들어가 든든</p>
-          <div class="place">오코노미무라 (나가타야, 미짱)</div>
-        </div>
-        <div class="food-card">
-          <h4>굴 요리</h4>
-          <p>일본 굴 생산량 1위. 생굴, 구이, 튀김, 굴밥 다양</p>
-          <div class="place">카나와 (수상 레스토랑), 카키야</div>
-        </div>
-        <div class="food-card">
-          <h4>아나고메시 (붕장어밥)</h4>
-          <p>미야지마 명물 붕장어 덮밥</p>
-          <div class="place">우에노 (1901년 창업)</div>
-        </div>
-        <div class="food-card">
-          <h4>모미지 만주</h4>
-          <p>단풍잎 모양 만두. 팥, 커스터드 등 다양한 맛</p>
-          <div class="place">미야지마 표참도 상점가</div>
-        </div>
+        <div class="food-card"><h4>히로시마식 오코노미야키</h4><p>겹겹이 쌓아 굽는 히로시마 명물. 면이 들어가 든든</p><div class="place">오코노미무라 (나가타야, 미짱)</div></div>
+        <div class="food-card"><h4>굴 요리</h4><p>일본 굴 생산량 1위. 생굴, 구이, 튀김, 굴밥 다양</p><div class="place">카나와 (수상 레스토랑), 카키야</div></div>
+        <div class="food-card"><h4>아나고메시 (붕장어밥)</h4><p>미야지마 명물 붕장어 덮밥</p><div class="place">우에노 (1901년 창업)</div></div>
+        <div class="food-card"><h4>모미지 만주</h4><p>단풍잎 모양 만두. 팥, 커스터드 등 다양한 맛</p><div class="place">미야지마 표참도 상점가</div></div>
       </div>
 
-      <h3>사전 예약 가능 투어</h3>
+      <h3><span class="h3-icon">&#x1f3ab;</span> 사전 예약 가능 투어</h3>
       <div class="tour-list">
-        <div class="tour-item">
-          <span class="tour-name">히로시마 & 미야지마 일일 버스 투어</span>
-          <span class="tour-platform">Klook</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">비지트 히로시마 투어리스트 패스 (전차+버스+페리 무제한)</span>
-          <span class="tour-platform">KKday / Klook</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">미야지마 섬 가이드 워킹 투어 (한국어)</span>
-          <span class="tour-platform">마이리얼트립</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">히로시마 오코노미야키 쿠킹 클래스</span>
-          <span class="tour-platform">Klook</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">세토 내해 크루즈</span>
-          <span class="tour-platform">Klook</span>
-        </div>
+        <div class="tour-item"><span class="tour-name">히로시마 & 미야지마 일일 버스 투어</span><span class="tour-platform">Klook</span></div>
+        <div class="tour-item"><span class="tour-name">비지트 히로시마 투어리스트 패스 (전차+버스+페리 무제한)</span><span class="tour-platform">KKday / Klook</span></div>
+        <div class="tour-item"><span class="tour-name">미야지마 섬 가이드 워킹 투어 (한국어)</span><span class="tour-platform">마이리얼트립</span></div>
+        <div class="tour-item"><span class="tour-name">히로시마 오코노미야키 쿠킹 클래스</span><span class="tour-platform">Klook</span></div>
+        <div class="tour-item"><span class="tour-name">세토 내해 크루즈</span><span class="tour-platform">Klook</span></div>
       </div>
 
-      <h3>2박3일 일정 예시 (4/16~18)</h3>
+      <h3><span class="h3-icon">&#x1f5d3;</span> 2박3일 일정 예시 (4/16~18)</h3>
       <div class="schedule">
-        <div class="schedule-day">
-          <h4>Day 1 | 4월 16일 (목) &mdash; 도착 + 시내</h4>
-          <ul>
-            <li><strong>오전:</strong> 인천 출발 &rarr; 히로시마 도착 &rarr; 리무진 버스로 시내</li>
-            <li><strong>점심:</strong> 히로시마역 근처에서 오코노미야키</li>
-            <li><strong>오후:</strong> 평화기념공원 & 원폭돔 &rarr; 평화기념자료관 &rarr; 슈케이엔 정원</li>
-            <li><strong>저녁:</strong> 카나와 수상 굴 레스토랑 or 오코노미무라</li>
-          </ul>
-        </div>
-        <div class="schedule-day">
-          <h4>Day 2 | 4월 17일 (금) &mdash; 미야지마 하루</h4>
-          <ul>
-            <li><strong>오전:</strong> JR + 페리로 미야지마 (약 1시간)</li>
-            <li><strong>오전:</strong> 이쓰쿠시마 신사 참배 + 바다 위 대도리이</li>
-            <li><strong>점심:</strong> 표참도에서 굴 구이 + 아나고메시</li>
-            <li><strong>오후:</strong> 상점가 산책, 모미지 만주, 다이쇼인 사원</li>
-            <li><strong>저녁:</strong> 시내 복귀 후 자유 시간</li>
-          </ul>
-        </div>
-        <div class="schedule-day">
-          <h4>Day 3 | 4월 18일 (토) &mdash; 마무리</h4>
-          <ul>
-            <li><strong>오전:</strong> 혼도리 아케이드 산책 & 쇼핑 (날씨 무관)</li>
-            <li><strong>점심:</strong> 가벼운 식사</li>
-            <li><strong>오후:</strong> 기념품 &rarr; 리무진 버스 &rarr; 공항 &rarr; 귀국</li>
-          </ul>
-        </div>
+        <div class="schedule-day"><h4>Day 1 | 4월 16일 (목) &mdash; 도착 + 시내</h4><ul>
+          <li><strong>오전:</strong> 인천 출발 &rarr; 히로시마 도착 &rarr; 리무진 버스로 시내</li>
+          <li><strong>점심:</strong> 히로시마역 근처에서 오코노미야키</li>
+          <li><strong>오후:</strong> 평화기념공원 & 원폭돔 &rarr; 평화기념자료관 &rarr; 슈케이엔 정원</li>
+          <li><strong>저녁:</strong> 카나와 수상 굴 레스토랑 or 오코노미무라</li>
+        </ul></div>
+        <div class="schedule-day"><h4>Day 2 | 4월 17일 (금) &mdash; 미야지마 하루</h4><ul>
+          <li><strong>오전:</strong> JR + 페리로 미야지마 (약 1시간)</li>
+          <li><strong>오전:</strong> 이쓰쿠시마 신사 참배 + 바다 위 대도리이</li>
+          <li><strong>점심:</strong> 표참도에서 굴 구이 + 아나고메시</li>
+          <li><strong>오후:</strong> 상점가 산책, 모미지 만주, 다이쇼인 사원</li>
+          <li><strong>저녁:</strong> 시내 복귀 후 자유 시간</li>
+        </ul></div>
+        <div class="schedule-day"><h4>Day 3 | 4월 18일 (토) &mdash; 마무리</h4><ul>
+          <li><strong>오전:</strong> 혼도리 아케이드 산책 & 쇼핑 (날씨 무관)</li>
+          <li><strong>점심:</strong> 가벼운 식사</li>
+          <li><strong>오후:</strong> 기념품 &rarr; 리무진 버스 &rarr; 공항 &rarr; 귀국</li>
+        </ul></div>
       </div>
     </div>
   </div>
@@ -707,16 +955,15 @@
       <h2>나고야 (名古屋)</h2>
       <p class="tagline">"나고야 메시" 독보적 음식 문화. 오사카/교토와 완전히 다른 맛의 세계</p>
       <div class="access-info">
-        <span class="access-tag">직항 2시간</span>
-        <span class="access-tag">공항 &rarr; 시내 28분 (뮤스카이 특급)</span>
-        <span class="access-tag">대한항공 / 아시아나 / LCC 다수</span>
+        <span class="access-tag">&#x2708; 직항 2시간</span>
+        <span class="access-tag">&#x1f684; 공항~시내 28분 (뮤스카이)</span>
+        <span class="access-tag">대한항공 / 아시아나 / LCC</span>
       </div>
     </div>
     <div class="region-body">
-
       <div class="pros-cons">
         <div class="pros">
-          <strong>장점</strong>
+          <div class="pros-label">&#x2714; 장점</div>
           <ul>
             <li>"나고야 메시" 독보적 로컬 음식 (히츠마부시, 미소카츠, 기시멘...)</li>
             <li>관광객 적어 줄 서는 일이 거의 없음</li>
@@ -726,7 +973,7 @@
           </ul>
         </div>
         <div class="cons">
-          <strong>단점 / 주의</strong>
+          <div class="cons-label">&#x26A0; 단점 / 주의</div>
           <ul>
             <li>나고야성 천수각 복원 공사 중 (내부 입장 확인 필요)</li>
             <li>관광 도시보다 비즈니스/산업 도시 느낌</li>
@@ -736,131 +983,53 @@
         </div>
       </div>
 
-      <h3>로컬 체험 & 볼거리 TOP 5</h3>
+      <h3><span class="h3-icon">&#x26E9;</span> 로컬 체험 & 볼거리 TOP 5</h3>
       <div class="spot-list">
-        <div class="spot-item">
-          <div class="spot-num">1</div>
-          <div class="spot-info">
-            <h4>아츠타 신궁</h4>
-            <p>1900년 역사, 일본 3대 신궁. 울창한 숲속 산책로가 평지 중심. 신궁 내 우동집 '미야키시멘' 유명</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">2</div>
-          <div class="spot-info">
-            <h4>오스 상점가</h4>
-            <p>400개 점포 밀집 아케이드 상점가. 전통 간식, 카페, 잡화점. 지붕 있어 날씨 무관. 쿠로몬 시장 분위기</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">3</div>
-          <div class="spot-info">
-            <h4>도요타 산업기술 기념관</h4>
-            <p>방직기부터 자동차까지 도요타의 역사. 실제 기계 작동 시연이 흥미로움. 공대 출신이라면 특히 재미있는 곳!</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">4</div>
-          <div class="spot-info">
-            <h4>노리타케의 숲</h4>
-            <p>유명 도자기 브랜드 갤러리 + 정원. 도자기 페인팅 체험. 조용하고 여유로운 분위기</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">5</div>
-          <div class="spot-info">
-            <h4>나고야성 + 혼마루 어전</h4>
-            <p>천수각 외관 + 완전 복원된 혼마루 어전. 걸작급 장벽화가 볼거리</p>
-          </div>
-        </div>
+        <div class="spot-item"><div class="spot-num">1</div><div class="spot-info"><h4>아츠타 신궁</h4><p>1900년 역사, 일본 3대 신궁. 울창한 숲속 산책로가 평지 중심. 신궁 내 우동집 '미야키시멘' 유명</p></div></div>
+        <div class="spot-item"><div class="spot-num">2</div><div class="spot-info"><h4>오스 상점가</h4><p>400개 점포 밀집 아케이드 상점가. 전통 간식, 카페, 잡화점. 지붕 있어 날씨 무관. 쿠로몬 시장 분위기</p></div></div>
+        <div class="spot-item"><div class="spot-num">3</div><div class="spot-info"><h4>도요타 산업기술 기념관</h4><p>방직기부터 자동차까지 도요타의 역사. 실제 기계 작동 시연이 흥미로움. 공대 출신이라면 특히 재미있는 곳!</p></div></div>
+        <div class="spot-item"><div class="spot-num">4</div><div class="spot-info"><h4>노리타케의 숲</h4><p>유명 도자기 브랜드 갤러리 + 정원. 도자기 페인팅 체험. 조용하고 여유로운 분위기</p></div></div>
+        <div class="spot-item"><div class="spot-num">5</div><div class="spot-info"><h4>나고야성 + 혼마루 어전</h4><p>천수각 외관 + 완전 복원된 혼마루 어전. 걸작급 장벽화가 볼거리</p></div></div>
       </div>
 
-      <h3>먹거리</h3>
+      <h3><span class="h3-icon">&#x1f35c;</span> 먹거리</h3>
       <div class="food-grid">
-        <div class="food-card">
-          <h4>히츠마부시 (장어덮밥)</h4>
-          <p>세 가지 방법으로 먹는 나고야식 장어. 그대로 &rarr; 양념 &rarr; 녹차</p>
-          <div class="place">아츠타 호라이켄 (원조, 오픈 30분 전 도착 권장)</div>
-        </div>
-        <div class="food-card">
-          <h4>미소카츠 (된장 돈까스)</h4>
-          <p>바삭한 돈까스에 팥된장 소스</p>
-          <div class="place">야바톤 본점 (오스상점가 근처)</div>
-        </div>
-        <div class="food-card">
-          <h4>기시멘</h4>
-          <p>납작한 우동면 + 간장 국물</p>
-          <div class="place">미야키시멘 (아츠타신궁 내)</div>
-        </div>
-        <div class="food-card">
-          <h4>테바사키 (닭날개)</h4>
-          <p>매콤달콤 튀긴 닭날개. 나고야 술안주 대표</p>
-          <div class="place">세카이노 야마짱</div>
-        </div>
-        <div class="food-card">
-          <h4>미소니코미우동</h4>
-          <p>진한 팥된장으로 끓인 된장 우동</p>
-          <div class="place">야마모토야 본점</div>
-        </div>
-        <div class="food-card">
-          <h4>텐무스</h4>
-          <p>새우튀김 주먹밥. 간편한 간식</p>
-          <div class="place">나고야역 에스카 지하상가</div>
-        </div>
+        <div class="food-card"><h4>히츠마부시 (장어덮밥)</h4><p>세 가지 방법으로 먹는 나고야식 장어. 그대로 &rarr; 양념 &rarr; 녹차</p><div class="place">아츠타 호라이켄 (원조, 오픈 30분 전 도착 권장)</div></div>
+        <div class="food-card"><h4>미소카츠 (된장 돈까스)</h4><p>바삭한 돈까스에 팥된장 소스</p><div class="place">야바톤 본점 (오스상점가 근처)</div></div>
+        <div class="food-card"><h4>기시멘</h4><p>납작한 우동면 + 간장 국물</p><div class="place">미야키시멘 (아츠타신궁 내)</div></div>
+        <div class="food-card"><h4>테바사키 (닭날개)</h4><p>매콤달콤 튀긴 닭날개. 나고야 술안주 대표</p><div class="place">세카이노 야마짱</div></div>
+        <div class="food-card"><h4>미소니코미우동</h4><p>진한 팥된장으로 끓인 된장 우동</p><div class="place">야마모토야 본점</div></div>
+        <div class="food-card"><h4>텐무스</h4><p>새우튀김 주먹밥. 간편한 간식</p><div class="place">나고야역 에스카 지하상가</div></div>
       </div>
 
-      <h3>사전 예약 가능 투어</h3>
+      <h3><span class="h3-icon">&#x1f3ab;</span> 사전 예약 가능 투어</h3>
       <div class="tour-list">
-        <div class="tour-item">
-          <span class="tour-name">나고야 시내 반나절 가이드 투어</span>
-          <span class="tour-platform">Klook / 마이리얼트립</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">노리타케의 숲 도자기 페인팅 체험</span>
-          <span class="tour-platform">Activity Japan / Klook</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">나고야 메시 푸드 투어</span>
-          <span class="tour-platform">Klook</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">도요타 산업기술 기념관 입장권</span>
-          <span class="tour-platform">Klook</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">이누야마 성 + 성하마을 당일치기 (전차 30분, 일본 최고(最古) 천수각)</span>
-          <span class="tour-platform">마이리얼트립</span>
-        </div>
+        <div class="tour-item"><span class="tour-name">나고야 시내 반나절 가이드 투어</span><span class="tour-platform">Klook / 마이리얼트립</span></div>
+        <div class="tour-item"><span class="tour-name">노리타케의 숲 도자기 페인팅 체험</span><span class="tour-platform">Activity Japan / Klook</span></div>
+        <div class="tour-item"><span class="tour-name">나고야 메시 푸드 투어</span><span class="tour-platform">Klook</span></div>
+        <div class="tour-item"><span class="tour-name">도요타 산업기술 기념관 입장권</span><span class="tour-platform">Klook</span></div>
+        <div class="tour-item"><span class="tour-name">이누야마 성 + 성하마을 당일치기 (전차 30분, 일본 최고(最古) 천수각)</span><span class="tour-platform">마이리얼트립</span></div>
       </div>
 
-      <h3>2박3일 일정 예시 (4/16~18)</h3>
+      <h3><span class="h3-icon">&#x1f5d3;</span> 2박3일 일정 예시 (4/16~18)</h3>
       <div class="schedule">
-        <div class="schedule-day">
-          <h4>Day 1 | 4월 16일 (목) &mdash; 도착 + 시내 북부</h4>
-          <ul>
-            <li><strong>오전:</strong> 인천 출발 &rarr; 나고야 도착 &rarr; 뮤스카이로 시내 (28분)</li>
-            <li><strong>점심:</strong> 에스카 지하상가에서 미소카츠</li>
-            <li><strong>오후:</strong> 나고야성 + 혼마루 어전 &rarr; 노리타케의 숲 (도자기 체험)</li>
-            <li><strong>저녁:</strong> 세카이노 야마짱에서 테바사키 + 맥주</li>
-          </ul>
-        </div>
-        <div class="schedule-day">
-          <h4>Day 2 | 4월 17일 (금) &mdash; 로컬 체험 + 먹거리</h4>
-          <ul>
-            <li><strong>오전:</strong> 아츠타 신궁 참배 + 숲길 산책</li>
-            <li><strong>점심:</strong> 아츠타 호라이켄에서 히츠마부시 (오픈 30분 전 도착!)</li>
-            <li><strong>오후:</strong> 오스 상점가 산책 & 먹거리 (텐무스, 간식) &rarr; 오스 관음 참배</li>
-            <li><strong>저녁:</strong> 야마모토야에서 미소니코미우동</li>
-          </ul>
-        </div>
-        <div class="schedule-day">
-          <h4>Day 3 | 4월 18일 (토) &mdash; 마무리</h4>
-          <ul>
-            <li><strong>오전:</strong> 도요타 산업기술 기념관 (기계 시연 볼거리)</li>
-            <li><strong>점심:</strong> 기시멘 또는 텐무스</li>
-            <li><strong>오후:</strong> 나고야역 다카시마야 쇼핑 & 기념품 &rarr; 공항</li>
-          </ul>
-        </div>
+        <div class="schedule-day"><h4>Day 1 | 4월 16일 (목) &mdash; 도착 + 시내 북부</h4><ul>
+          <li><strong>오전:</strong> 인천 출발 &rarr; 나고야 도착 &rarr; 뮤스카이로 시내 (28분)</li>
+          <li><strong>점심:</strong> 에스카 지하상가에서 미소카츠</li>
+          <li><strong>오후:</strong> 나고야성 + 혼마루 어전 &rarr; 노리타케의 숲 (도자기 체험)</li>
+          <li><strong>저녁:</strong> 세카이노 야마짱에서 테바사키 + 맥주</li>
+        </ul></div>
+        <div class="schedule-day"><h4>Day 2 | 4월 17일 (금) &mdash; 로컬 체험 + 먹거리</h4><ul>
+          <li><strong>오전:</strong> 아츠타 신궁 참배 + 숲길 산책</li>
+          <li><strong>점심:</strong> 아츠타 호라이켄에서 히츠마부시 (오픈 30분 전 도착!)</li>
+          <li><strong>오후:</strong> 오스 상점가 산책 & 먹거리 (텐무스, 간식) &rarr; 오스 관음 참배</li>
+          <li><strong>저녁:</strong> 야마모토야에서 미소니코미우동</li>
+        </ul></div>
+        <div class="schedule-day"><h4>Day 3 | 4월 18일 (토) &mdash; 마무리</h4><ul>
+          <li><strong>오전:</strong> 도요타 산업기술 기념관 (기계 시연 볼거리)</li>
+          <li><strong>점심:</strong> 기시멘 또는 텐무스</li>
+          <li><strong>오후:</strong> 나고야역 다카시마야 쇼핑 & 기념품 &rarr; 공항</li>
+        </ul></div>
       </div>
     </div>
   </div>
@@ -871,16 +1040,15 @@
       <h2>가나자와 (金沢)</h2>
       <p class="tagline">"호쿠리쿠의 교토". 에도 시대 거리 + 300년 시장 + 금박 체험</p>
       <div class="access-info">
-        <span class="access-tag">직항 1시간 45분 (고마쓰)</span>
-        <span class="access-tag">공항 &rarr; 시내 40분 (버스)</span>
+        <span class="access-tag">&#x2708; 직항 1시간 45분 (고마쓰)</span>
+        <span class="access-tag">&#x1f68c; 공항~시내 40분</span>
         <span class="access-tag">에어서울 / 진에어</span>
       </div>
     </div>
     <div class="region-body">
-
       <div class="pros-cons">
         <div class="pros">
-          <strong>장점</strong>
+          <div class="pros-label">&#x2714; 장점</div>
           <ul>
             <li>주요 관광지가 도보/버스 10~20분에 밀집</li>
             <li>오미초시장 = 쿠로몬 시장보다 더 로컬스러운 300년 시장</li>
@@ -890,7 +1058,7 @@
           </ul>
         </div>
         <div class="cons">
-          <strong>단점 / 주의</strong>
+          <div class="cons-label">&#x26A0; 단점 / 주의</div>
           <ul>
             <li>고마쓰 공항 직항 편수 제한적 (시간대 확인)</li>
             <li>호텔 선택지 대도시 대비 제한적 (일찍 예약)</li>
@@ -900,121 +1068,51 @@
         </div>
       </div>
 
-      <h3>로컬 체험 & 볼거리 TOP 5</h3>
+      <h3><span class="h3-icon">&#x1f3ef;</span> 로컬 체험 & 볼거리 TOP 5</h3>
       <div class="spot-list">
-        <div class="spot-item">
-          <div class="spot-num">1</div>
-          <div class="spot-info">
-            <h4>오미초시장</h4>
-            <p>300년 역사 "가나자와의 부엌". 170개 점포에서 대게, 노도구로, 해산물 현장 시식. 쿠로몬보다 덜 붐비고 더 로컬</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">2</div>
-          <div class="spot-info">
-            <h4>겐로쿠엔 (兼六園)</h4>
-            <p>일본 3대 정원. 넓지만 평탄한 산책로. 4월은 철쭉이 아름다운 시기</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">3</div>
-          <div class="spot-info">
-            <h4>히가시차야가이 (동 찻집 거리)</h4>
-            <p>1820년대 모습 그대로. 금박 아이스크림, 전통 과자 가게. 돌바닥 골목이 운치</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">4</div>
-          <div class="spot-info">
-            <h4>나가마치 무사 저택 거리</h4>
-            <p>옛 무사 저택 거리. 노무라 무사 저택의 아름다운 정원이 인상적</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">5</div>
-          <div class="spot-info">
-            <h4>가나자와 21세기 미술관</h4>
-            <p>현대미술관. "수영장" 작품이 유명. 무료 구역만 둘러봐도 충분히 즐거움</p>
-          </div>
-        </div>
+        <div class="spot-item"><div class="spot-num">1</div><div class="spot-info"><h4>오미초시장</h4><p>300년 역사 "가나자와의 부엌". 170개 점포에서 대게, 노도구로, 해산물 현장 시식. 쿠로몬보다 덜 붐비고 더 로컬</p></div></div>
+        <div class="spot-item"><div class="spot-num">2</div><div class="spot-info"><h4>겐로쿠엔 (兼六園)</h4><p>일본 3대 정원. 넓지만 평탄한 산책로. 4월은 철쭉이 아름다운 시기</p></div></div>
+        <div class="spot-item"><div class="spot-num">3</div><div class="spot-info"><h4>히가시차야가이 (동 찻집 거리)</h4><p>1820년대 모습 그대로. 금박 아이스크림, 전통 과자 가게. 돌바닥 골목이 운치</p></div></div>
+        <div class="spot-item"><div class="spot-num">4</div><div class="spot-info"><h4>나가마치 무사 저택 거리</h4><p>옛 무사 저택 거리. 노무라 무사 저택의 아름다운 정원이 인상적</p></div></div>
+        <div class="spot-item"><div class="spot-num">5</div><div class="spot-info"><h4>가나자와 21세기 미술관</h4><p>현대미술관. "수영장" 작품이 유명. 무료 구역만 둘러봐도 충분히 즐거움</p></div></div>
       </div>
 
-      <h3>먹거리</h3>
+      <h3><span class="h3-icon">&#x1f35c;</span> 먹거리</h3>
       <div class="food-grid">
-        <div class="food-card">
-          <h4>카이센동 (해산물 덮밥)</h4>
-          <p>신선한 회 덮밥. 가나자와 필수</p>
-          <div class="place">오미초시장 이키이키테이, 코우후쿠</div>
-        </div>
-        <div class="food-card">
-          <h4>노도구로</h4>
-          <p>기름기 풍부한 고급 생선. 구이/초밥 일품</p>
-          <div class="place">오미초시장 초밥집 / 가나자와역 회전초밥</div>
-        </div>
-        <div class="food-card">
-          <h4>가나자와 오뎅</h4>
-          <p>찻물로 끓이는 가나자와식. 대합, 바이가이 등 특별 재료</p>
-          <div class="place">아카다마 본점 (1927년 창업)</div>
-        </div>
-        <div class="food-card">
-          <h4>금박 소프트크림</h4>
-          <p>금박을 올린 명물 간식</p>
-          <div class="place">히가시차야 하쿠이치 매장</div>
-        </div>
+        <div class="food-card"><h4>카이센동 (해산물 덮밥)</h4><p>신선한 회 덮밥. 가나자와 필수</p><div class="place">오미초시장 이키이키테이, 코우후쿠</div></div>
+        <div class="food-card"><h4>노도구로</h4><p>기름기 풍부한 고급 생선. 구이/초밥 일품</p><div class="place">오미초시장 초밥집 / 가나자와역 회전초밥</div></div>
+        <div class="food-card"><h4>가나자와 오뎅</h4><p>찻물로 끓이는 가나자와식. 대합, 바이가이 등 특별 재료</p><div class="place">아카다마 본점 (1927년 창업)</div></div>
+        <div class="food-card"><h4>금박 소프트크림</h4><p>금박을 올린 명물 간식</p><div class="place">히가시차야 하쿠이치 매장</div></div>
       </div>
 
-      <h3>사전 예약 가능 투어</h3>
+      <h3><span class="h3-icon">&#x1f3ab;</span> 사전 예약 가능 투어</h3>
       <div class="tour-list">
-        <div class="tour-item">
-          <span class="tour-name">오미초시장 푸드투어 + 쿠킹 클래스 (약 3시간)</span>
-          <span class="tour-platform">Klook / ByFood</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">가나자와 금박 체험 (약 1시간)</span>
-          <span class="tour-platform">Klook / 마이리얼트립</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">가나자와 하루 투어 (겐로쿠엔+히가시차야+오미초 등)</span>
-          <span class="tour-platform">마이리얼트립</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">히가시차야 푸드투어</span>
-          <span class="tour-platform">ByFood</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">가가유젠 전통 염색 체험 (손수건 만들기)</span>
-          <span class="tour-platform">현지 예약</span>
-        </div>
+        <div class="tour-item"><span class="tour-name">오미초시장 푸드투어 + 쿠킹 클래스 (약 3시간)</span><span class="tour-platform">Klook / ByFood</span></div>
+        <div class="tour-item"><span class="tour-name">가나자와 금박 체험 (약 1시간)</span><span class="tour-platform">Klook / 마이리얼트립</span></div>
+        <div class="tour-item"><span class="tour-name">가나자와 하루 투어 (겐로쿠엔+히가시차야+오미초 등)</span><span class="tour-platform">마이리얼트립</span></div>
+        <div class="tour-item"><span class="tour-name">히가시차야 푸드투어</span><span class="tour-platform">ByFood</span></div>
+        <div class="tour-item"><span class="tour-name">가가유젠 전통 염색 체험 (손수건 만들기)</span><span class="tour-platform">현지 예약</span></div>
       </div>
 
-      <h3>2박3일 일정 예시 (4/16~18)</h3>
+      <h3><span class="h3-icon">&#x1f5d3;</span> 2박3일 일정 예시 (4/16~18)</h3>
       <div class="schedule">
-        <div class="schedule-day">
-          <h4>Day 1 | 4월 16일 (목) &mdash; 도착 + 시장 & 찻집 거리</h4>
-          <ul>
-            <li><strong>오전:</strong> 인천 출발 &rarr; 고마쓰 공항 &rarr; 리무진 버스로 가나자와</li>
-            <li><strong>점심:</strong> 오미초시장에서 카이센동</li>
-            <li><strong>오후:</strong> 히가시차야가이 산책, 금박 아이스크림, 금박 체험</li>
-            <li><strong>저녁:</strong> 가나자와역 근처 노도구로 초밥 or 오뎅</li>
-          </ul>
-        </div>
-        <div class="schedule-day">
-          <h4>Day 2 | 4월 17일 (금) &mdash; 정원 + 미술관 + 무사거리</h4>
-          <ul>
-            <li><strong>오전:</strong> 겐로쿠엔 산책 (아침 일찍 &rarr; 한적) &rarr; 가나자와성 공원</li>
-            <li><strong>점심:</strong> 겐로쿠엔 근처 전통 찻집에서 가볍게</li>
-            <li><strong>오후:</strong> 21세기 미술관 &rarr; 나가마치 무사 저택 거리</li>
-            <li><strong>저녁:</strong> 가타마치에서 가나자와 오뎅 or 가이세키</li>
-          </ul>
-        </div>
-        <div class="schedule-day">
-          <h4>Day 3 | 4월 18일 (토) &mdash; 여유 + 귀국</h4>
-          <ul>
-            <li><strong>오전:</strong> 오미초시장 아침 쇼핑 (건어물, 기념품)</li>
-            <li><strong>점심:</strong> 시장 내 식당에서 가벼운 식사</li>
-            <li><strong>오후:</strong> 가나자와역 기념품 &rarr; 고마쓰 공항 &rarr; 귀국</li>
-          </ul>
-        </div>
+        <div class="schedule-day"><h4>Day 1 | 4월 16일 (목) &mdash; 도착 + 시장 & 찻집 거리</h4><ul>
+          <li><strong>오전:</strong> 인천 출발 &rarr; 고마쓰 공항 &rarr; 리무진 버스로 가나자와</li>
+          <li><strong>점심:</strong> 오미초시장에서 카이센동</li>
+          <li><strong>오후:</strong> 히가시차야가이 산책, 금박 아이스크림, 금박 체험</li>
+          <li><strong>저녁:</strong> 가나자와역 근처 노도구로 초밥 or 오뎅</li>
+        </ul></div>
+        <div class="schedule-day"><h4>Day 2 | 4월 17일 (금) &mdash; 정원 + 미술관 + 무사거리</h4><ul>
+          <li><strong>오전:</strong> 겐로쿠엔 산책 (아침 일찍 &rarr; 한적) &rarr; 가나자와성 공원</li>
+          <li><strong>점심:</strong> 겐로쿠엔 근처 전통 찻집에서 가볍게</li>
+          <li><strong>오후:</strong> 21세기 미술관 &rarr; 나가마치 무사 저택 거리</li>
+          <li><strong>저녁:</strong> 가타마치에서 가나자와 오뎅 or 가이세키</li>
+        </ul></div>
+        <div class="schedule-day"><h4>Day 3 | 4월 18일 (토) &mdash; 여유 + 귀국</h4><ul>
+          <li><strong>오전:</strong> 오미초시장 아침 쇼핑 (건어물, 기념품)</li>
+          <li><strong>점심:</strong> 시장 내 식당에서 가벼운 식사</li>
+          <li><strong>오후:</strong> 가나자와역 기념품 &rarr; 고마쓰 공항 &rarr; 귀국</li>
+        </ul></div>
       </div>
     </div>
   </div>
@@ -1025,16 +1123,15 @@
       <h2>다카마쓰 (高松) &mdash; 시코쿠</h2>
       <p class="tagline">사누키 우동의 본고장. 가장 한적하고 로컬한 일본 체험</p>
       <div class="access-info">
-        <span class="access-tag">직항 1시간 45분</span>
-        <span class="access-tag">공항 &rarr; 시내 35분 (버스)</span>
+        <span class="access-tag">&#x2708; 직항 1시간 45분</span>
+        <span class="access-tag">&#x1f68c; 공항~시내 35분</span>
         <span class="access-tag">진에어 / 에어서울</span>
       </div>
     </div>
     <div class="region-body">
-
       <div class="pros-cons">
         <div class="pros">
-          <strong>장점</strong>
+          <div class="pros-label">&#x2714; 장점</div>
           <ul>
             <li>한국인 여행자 거의 없는 진짜 로컬 체험</li>
             <li>우동 만들기 체험이 부모님께 신선하고 재미있음</li>
@@ -1044,7 +1141,7 @@
           </ul>
         </div>
         <div class="cons">
-          <strong>단점 / 주의</strong>
+          <div class="cons-label">&#x26A0; 단점 / 주의</div>
           <ul>
             <li>대중교통 빈도 낮음 (택시 활용 권장)</li>
             <li>볼거리가 다소 제한적 (2박3일이면 딱 적당)</li>
@@ -1055,144 +1152,78 @@
         </div>
       </div>
 
-      <h3>로컬 체험 & 볼거리 TOP 5</h3>
+      <h3><span class="h3-icon">&#x1f33f;</span> 로컬 체험 & 볼거리 TOP 5</h3>
       <div class="spot-list">
-        <div class="spot-item">
-          <div class="spot-num">1</div>
-          <div class="spot-info">
-            <h4>리쓰린공원 (栗林公園)</h4>
-            <p>미슐랭 3성 만점! 6개 연못 + 13개 인공산. 시운산 배경의 최고 일본 정원. 평탄한 산책로</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">2</div>
-          <div class="spot-info">
-            <h4>사누키 우동 만들기 체험</h4>
-            <p>나카노 우동학교에서 반죽 밟기 ~ 면 뽑기 ~ 시식까지 약 60~90분. 재미있고 기념사진도 좋음</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">3</div>
-          <div class="spot-info">
-            <h4>나오시마 (直島)</h4>
-            <p>현대미술의 섬. 쿠사마 야요이 호박, 베네세 하우스. 다카마쓰항에서 페리 1시간</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">4</div>
-          <div class="spot-info">
-            <h4>다카마쓰성 (타마모 공원)</h4>
-            <p>해상 성곽. 해자에 바닷물이 드나드는 일본에서 몇 안 되는 독특한 구조</p>
-          </div>
-        </div>
-        <div class="spot-item">
-          <div class="spot-num">5</div>
-          <div class="spot-info">
-            <h4>세토 내해 선셋</h4>
-            <p>선포트 다카마쓰 해변 산책로에서 감상. 잔잔한 바다 + 석양의 조합</p>
-          </div>
-        </div>
+        <div class="spot-item"><div class="spot-num">1</div><div class="spot-info"><h4>리쓰린공원 (栗林公園)</h4><p>미슐랭 3성 만점! 6개 연못 + 13개 인공산. 시운산 배경의 최고 일본 정원. 평탄한 산책로</p></div></div>
+        <div class="spot-item"><div class="spot-num">2</div><div class="spot-info"><h4>사누키 우동 만들기 체험</h4><p>나카노 우동학교에서 반죽 밟기~면 뽑기~시식까지 약 60~90분. 재미있고 기념사진도 좋음</p></div></div>
+        <div class="spot-item"><div class="spot-num">3</div><div class="spot-info"><h4>나오시마 (直島)</h4><p>현대미술의 섬. 쿠사마 야요이 호박, 베네세 하우스. 다카마쓰항에서 페리 1시간</p></div></div>
+        <div class="spot-item"><div class="spot-num">4</div><div class="spot-info"><h4>다카마쓰성 (타마모 공원)</h4><p>해상 성곽. 해자에 바닷물이 드나드는 일본에서 몇 안 되는 독특한 구조</p></div></div>
+        <div class="spot-item"><div class="spot-num">5</div><div class="spot-info"><h4>세토 내해 선셋</h4><p>선포트 다카마쓰 해변 산책로에서 감상. 잔잔한 바다 + 석양의 조합</p></div></div>
       </div>
 
-      <h3>먹거리</h3>
+      <h3><span class="h3-icon">&#x1f35c;</span> 먹거리</h3>
       <div class="food-grid">
-        <div class="food-card">
-          <h4>사누키 우동</h4>
-          <p>쫄깃한 면발의 소울 푸드. 가게마다 스타일이 다름</p>
-          <div class="place">우에하라야, 우동바카이치다이 (가마버터우동)</div>
-        </div>
-        <div class="food-card">
-          <h4>호네쓰키도리 (뼈있는 닭구이)</h4>
-          <p>닭다리 통째로 양념 구이. 가가와현 명물</p>
-          <div class="place">잇카쿠 (一鶴) 본점</div>
-        </div>
-        <div class="food-card">
-          <h4>세토 내해 해산물</h4>
-          <p>도미, 문어 등 신선한 해산물</p>
-          <div class="place">기타하마 알레이 해변가 식당</div>
-        </div>
-        <div class="food-card">
-          <h4>우동 택시 투어</h4>
-          <p>택시기사가 숨은 우동 맛집 3~4곳 안내</p>
-          <div class="place">사전 예약 필수</div>
-        </div>
+        <div class="food-card"><h4>사누키 우동</h4><p>쫄깃한 면발의 소울 푸드. 가게마다 스타일이 다름</p><div class="place">우에하라야, 우동바카이치다이 (가마버터우동)</div></div>
+        <div class="food-card"><h4>호네쓰키도리 (뼈있는 닭구이)</h4><p>닭다리 통째로 양념 구이. 가가와현 명물</p><div class="place">잇카쿠 (一鶴) 본점</div></div>
+        <div class="food-card"><h4>세토 내해 해산물</h4><p>도미, 문어 등 신선한 해산물</p><div class="place">기타하마 알레이 해변가 식당</div></div>
+        <div class="food-card"><h4>우동 택시 투어</h4><p>택시기사가 숨은 우동 맛집 3~4곳 안내</p><div class="place">사전 예약 필수</div></div>
       </div>
 
-      <h3>사전 예약 가능 투어</h3>
+      <h3><span class="h3-icon">&#x1f3ab;</span> 사전 예약 가능 투어</h3>
       <div class="tour-list">
-        <div class="tour-item">
-          <span class="tour-name">사누키 우동 만들기 체험 (나카노 우동학교, 60~90분)</span>
-          <span class="tour-platform">인터파크 / Klook</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">우동 택시 투어 (숨은 맛집 3~4곳, 2~3시간)</span>
-          <span class="tour-platform">TourTira / 현지 예약</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">나오시마 당일 투어 (페리 + 미술관 가이드)</span>
-          <span class="tour-platform">마이리얼트립 / Klook</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">리쓰린공원 가이드 투어</span>
-          <span class="tour-platform">공원 홈페이지</span>
-        </div>
-        <div class="tour-item">
-          <span class="tour-name">세토 내해 미니 크루즈</span>
-          <span class="tour-platform">현지 예약</span>
-        </div>
+        <div class="tour-item"><span class="tour-name">사누키 우동 만들기 체험 (나카노 우동학교, 60~90분)</span><span class="tour-platform">인터파크 / Klook</span></div>
+        <div class="tour-item"><span class="tour-name">우동 택시 투어 (숨은 맛집 3~4곳, 2~3시간)</span><span class="tour-platform">TourTira / 현지 예약</span></div>
+        <div class="tour-item"><span class="tour-name">나오시마 당일 투어 (페리 + 미술관 가이드)</span><span class="tour-platform">마이리얼트립 / Klook</span></div>
+        <div class="tour-item"><span class="tour-name">리쓰린공원 가이드 투어</span><span class="tour-platform">공원 홈페이지</span></div>
+        <div class="tour-item"><span class="tour-name">세토 내해 미니 크루즈</span><span class="tour-platform">현지 예약</span></div>
       </div>
 
-      <h3>2박3일 일정 예시 (4/16~18)</h3>
+      <h3><span class="h3-icon">&#x1f5d3;</span> 2박3일 일정 예시 (4/16~18)</h3>
       <div class="schedule">
-        <div class="schedule-day">
-          <h4>Day 1 | 4월 16일 (목) &mdash; 도착 + 우동 & 정원</h4>
-          <ul>
-            <li><strong>오전:</strong> 인천 출발 &rarr; 다카마쓰 공항 &rarr; 시내 이동</li>
-            <li><strong>점심:</strong> 우동바카이치다이에서 가마버터 우동</li>
-            <li><strong>오후:</strong> 리쓰린공원 산책 (1.5~2시간), 정원 내 다실에서 말차</li>
-            <li><strong>저녁:</strong> 잇카쿠에서 호네쓰키도리</li>
-          </ul>
-        </div>
-        <div class="schedule-day">
-          <h4>Day 2 | 4월 17일 (금) &mdash; 우동 체험 or 나오시마</h4>
-          <ul>
-            <li><strong>옵션 A (우동 투어 - 편안):</strong></li>
-            <li>&nbsp;&nbsp;오전: 우동 만들기 체험 (나카노 우동학교)</li>
-            <li>&nbsp;&nbsp;점심: 우동 택시로 숨은 맛집 탐방</li>
-            <li>&nbsp;&nbsp;오후: 다카마쓰성 산책 &rarr; 선포트에서 석양</li>
-            <li><strong>옵션 B (나오시마 - 활동적):</strong></li>
-            <li>&nbsp;&nbsp;종일: 페리로 나오시마 왕복, 미술관 탐방</li>
-            <li><strong>저녁:</strong> 세토 내해 해산물</li>
-          </ul>
-        </div>
-        <div class="schedule-day">
-          <h4>Day 3 | 4월 18일 (토) &mdash; 여유 + 귀국</h4>
-          <ul>
-            <li><strong>오전:</strong> 마루가메마치 아케이드 산책 & 쇼핑</li>
-            <li><strong>점심:</strong> 마지막 우동 한 그릇</li>
-            <li><strong>오후:</strong> 공항 이동 &rarr; 귀국</li>
-          </ul>
-        </div>
+        <div class="schedule-day"><h4>Day 1 | 4월 16일 (목) &mdash; 도착 + 우동 & 정원</h4><ul>
+          <li><strong>오전:</strong> 인천 출발 &rarr; 다카마쓰 공항 &rarr; 시내 이동</li>
+          <li><strong>점심:</strong> 우동바카이치다이에서 가마버터 우동</li>
+          <li><strong>오후:</strong> 리쓰린공원 산책 (1.5~2시간), 정원 내 다실에서 말차</li>
+          <li><strong>저녁:</strong> 잇카쿠에서 호네쓰키도리</li>
+        </ul></div>
+        <div class="schedule-day"><h4>Day 2 | 4월 17일 (금) &mdash; 우동 체험 or 나오시마</h4><ul>
+          <li><strong>옵션 A (우동 투어 - 편안):</strong></li>
+          <li>&nbsp;&nbsp;오전: 우동 만들기 체험 (나카노 우동학교)</li>
+          <li>&nbsp;&nbsp;점심: 우동 택시로 숨은 맛집 탐방</li>
+          <li>&nbsp;&nbsp;오후: 다카마쓰성 산책 &rarr; 선포트에서 석양</li>
+          <li><strong>옵션 B (나오시마 - 활동적):</strong></li>
+          <li>&nbsp;&nbsp;종일: 페리로 나오시마 왕복, 미술관 탐방</li>
+          <li><strong>저녁:</strong> 세토 내해 해산물</li>
+        </ul></div>
+        <div class="schedule-day"><h4>Day 3 | 4월 18일 (토) &mdash; 여유 + 귀국</h4><ul>
+          <li><strong>오전:</strong> 마루가메마치 아케이드 산책 & 쇼핑</li>
+          <li><strong>점심:</strong> 마지막 우동 한 그릇</li>
+          <li><strong>오후:</strong> 공항 이동 &rarr; 귀국</li>
+        </ul></div>
       </div>
     </div>
   </div>
 
-  <!-- 종합 추천 -->
+  <!-- ===== 종합 추천 ===== -->
   <div class="section-title"><span class="icon">&#x1f3af;</span> 종합 추천</div>
 
-  <div class="note-box" style="line-height: 2;">
-    <strong style="font-size: 1.05rem;">어떤 여행을 원하느냐에 따라:</strong><br><br>
-    <strong style="color: var(--accent-1);">역사 + 감동 &rarr; 히로시마</strong><br>
-    세계유산 2곳(원폭돔 + 미야지마)의 조합이 여행의 깊이를 더합니다. 미야지마 페리, 바다 위 도리이, 굴 구이 등 다채로운 체험. 단, 공항 접근성(45분)이 아쉬움.<br><br>
-
-    <strong style="color: var(--accent-2);">독특한 먹거리 탐방 &rarr; 나고야</strong><br>
-    히츠마부시, 미소카츠, 테바사키... "나고야 메시"라는 독보적 음식 문화. 오사카/교토와 완전히 다른 맛의 세계. 도요타 기념관은 공대 출신이라면 특히 재미있음.<br><br>
-
-    <strong style="color: var(--accent-3);">교토의 대안 (전통 + 시장) &rarr; 가나자와</strong><br>
-    교토를 좋아하셨다면 가장 만족도 높을 곳. 300년 역사 오미초시장이 쿠로몬 시장의 업그레이드 버전. 겐로쿠엔, 금박 체험, 찻집 거리까지. 컴팩트한 도시 구조도 장점.<br><br>
-
-    <strong style="color: var(--accent-4);">가장 한적한 로컬 체험 &rarr; 다카마쓰</strong><br>
-    한국인이 거의 없는 진짜 일본 시골 체험. 우동 만들기 체험은 부모님께 신선한 재미. 물가도 가장 저렴. 나오시마(미술 섬)도 당일치기 가능.
+  <div class="rec-grid">
+    <div class="rec-card hiroshima">
+      <h4>역사 + 감동이라면 &rarr; 히로시마</h4>
+      <p>세계유산 2곳(원폭돔 + 미야지마)의 조합이 여행의 깊이를 더합니다. 미야지마 페리, 바다 위 도리이, 굴 구이 등 다채로운 체험. 단, 공항 접근성(45분)이 아쉬움.</p>
+    </div>
+    <div class="rec-card nagoya">
+      <h4>독특한 먹거리 탐방 &rarr; 나고야</h4>
+      <p>히츠마부시, 미소카츠, 테바사키... "나고야 메시"라는 독보적 음식 문화. 오사카/교토와 완전히 다른 맛의 세계. 도요타 기념관은 공대 출신이라면 특히 재미있음.</p>
+    </div>
+    <div class="rec-card kanazawa">
+      <h4>교토의 대안 (전통 + 시장) &rarr; 가나자와</h4>
+      <p>교토를 좋아하셨다면 가장 만족도 높을 곳. 300년 역사 오미초시장이 쿠로몬 시장의 업그레이드 버전. 겐로쿠엔, 금박 체험, 찻집 거리까지. 컴팩트한 도시 구조도 장점.</p>
+    </div>
+    <div class="rec-card takamatsu">
+      <h4>가장 한적한 로컬 체험 &rarr; 다카마쓰</h4>
+      <p>한국인이 거의 없는 진짜 일본 시골 체험. 우동 만들기 체험은 부모님께 신선한 재미. 물가도 가장 저렴. 나오시마(미술 섬)도 당일치기 가능.</p>
+    </div>
   </div>
 
 </div>
@@ -1202,13 +1233,18 @@
   Claude Code Agent Team으로 제작
 </div>
 
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#x2191;</button>
+
 <script>
 function showRegion(region) {
   document.querySelectorAll('.region-card').forEach(el => el.classList.remove('visible'));
   document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
   document.getElementById(region).classList.add('visible');
-  document.querySelector(`[data-region="${region}"]`).classList.add('active');
+  document.querySelector('[data-region="'+region+'"]').classList.add('active');
 }
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 600);
+});
 </script>
 
 </body>
